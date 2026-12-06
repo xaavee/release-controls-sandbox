@@ -1,0 +1,16 @@
+name: Synthetic controls
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  fixture-check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo synthetic-check
+  fixture-staging:
+    if: github.event_name == 'workflow_dispatch'
+    needs: fixture-check
+    environment: staging
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo synthetic-environment-approved
